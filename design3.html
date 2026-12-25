@@ -2,223 +2,155 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SMASHIN | Booking Lapangan Padel</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lapangan padel</title>
+<meta name="description" content="Pilih lapangan padel, gabungkan beberapa jam, dan booking lewat WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/base.css">
 <style>
-:root{--bg:#f5f1e9;--card:#fff;--ink:#1a1a1a;--mut:#666;--line:#e5e1d8;--red:#ce3f23;--red2:#f44a35;--yel:#ffc446;--grn:#1c7755;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17130f;--card:#231d17;--ink:#f5f1e9;--mut:#b5ada0;--line:#3a3128}}
-:root[data-theme="dark"]{--bg:#17130f;--card:#231d17;--ink:#f5f1e9;--mut:#b5ada0;--line:#3a3128}
-html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 90px)}
-*{box-sizing:border-box}
-body{margin:0;font-family:'Poppins',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-.d{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;text-transform:uppercase}
-a{color:inherit;text-decoration:none}
-.w{max-width:1200px;margin:0 auto;padding:0 20px}
-nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid rgba(206,63,35,.15)}
-nav .w{display:flex;align-items:center;justify-content:space-between;height:76px}
-.logo{font-size:2.2rem;color:var(--red);letter-spacing:.04em;display:flex;align-items:center;gap:8px}
-.logo i{width:28px;height:28px;border-radius:50%;background:var(--yel);border:3px solid var(--red);display:inline-block}
-.links{display:flex;gap:28px;align-items:center;font-weight:300;font-size:1.05rem}
-.links a:hover{color:var(--red)}
-.pill{padding:6px 14px;border-radius:99px;background:rgba(28,119,85,.1);color:var(--grn);border:1px solid rgba(28,119,85,.25);font-size:.8rem;letter-spacing:.04em}
-.bag{position:relative;width:46px;height:46px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--grn);cursor:pointer;font-size:1.2rem}
-#badge{position:absolute;top:-4px;right:-4px;background:var(--red2);color:#fff;font-size:.75rem;width:22px;height:22px;border-radius:50%;display:none;place-items:center}
-.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 30% 50%,var(--red2),var(--red));padding:0;color:#fff;min-height:calc(100svh - 76px);min-height:calc(100dvh - 76px);display:flex;align-items:center}
-.hero .hg{width:100%}
-.hero:before{content:"";position:absolute;right:-120px;top:-120px;width:520px;height:520px;border-radius:50%;background:rgba(255,255,255,.12);filter:blur(60px)}
-.hg{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;position:relative}
-.tags{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
-.tag{background:#fff;color:var(--red);padding:7px 16px;border-radius:99px;font-size:.85rem;box-shadow:0 4px 14px rgba(0,0,0,.12)}
-.tag.k{color:#333}
-h1{font-size:clamp(3.4rem,8vw,6.6rem);line-height:.9;margin:0 0 24px}
-h1 span{color:var(--yel)}
-.hero p{font-size:1.15rem;font-weight:300;line-height:1.6;opacity:.95;margin:0 0 32px;max-width:520px}
-.btns{display:flex;gap:14px;flex-wrap:wrap}
-.b{display:inline-flex;align-items:center;justify-content:center;padding:15px 30px;border-radius:16px;font-size:1.05rem;cursor:pointer;border:0;font-family:inherit;transition:.25s}
-.b.w1{background:#fff;color:var(--red);box-shadow:0 10px 24px rgba(0,0,0,.15)}
-.b.w1:hover{transform:translateY(-2px)}
-.b.o{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
-.b.o:hover{background:rgba(255,255,255,.12)}
-.vis{border:8px solid #fff;border-radius:40px;background:var(--grn);height:480px;position:relative;overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.25)}
-.vis svg{position:absolute;inset:0;width:100%;height:100%}
-.info{position:absolute;left:24px;right:24px;bottom:24px;background:rgba(255,255,255,.96);color:#1a1a1a;border-radius:24px;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.15)}
-.info b{display:block;font-weight:500;font-size:1.1rem}.info small{color:#777;font-size:.9rem}
-.stars{color:var(--yel);letter-spacing:2px;text-align:right}
-.mq{background:var(--red);border-block:1px solid rgba(255,255,255,.2);overflow:hidden;white-space:nowrap;padding:16px 0;color:#fff}
-.mq div{display:inline-block;animation:m 28s linear infinite}
-.mq span{font-size:2rem;letter-spacing:.12em;margin:0 18px}
-@keyframes m{to{transform:translateX(-50%)}}
-section.s{padding:88px 0;background:var(--card);border-bottom:1px solid var(--line)}
-h2{font-size:clamp(2.8rem,6vw,4rem);color:var(--red);margin:0 0 10px}
-.sub{color:var(--mut);font-size:1.15rem;font-weight:300;margin:0 0 32px;max-width:640px}
-.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}
-.tab{font-family:'Bebas Neue',Impact,sans-serif;font-size:1.5rem;letter-spacing:.03em;padding:8px 26px;border-radius:99px;border:2px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:.25s}
-.tab:hover{background:var(--yel);border-color:var(--yel);color:#1a1a1a;transform:translateY(-3px)}
-.tab.on{background:var(--red);border-color:var(--red);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px}
-.c{background:var(--bg);border:1px solid var(--line);border-radius:32px;overflow:hidden;display:flex;flex-direction:column;transition:.3s;animation:f .4s ease}
-.c:hover{border-color:rgba(206,63,35,.4);box-shadow:0 20px 40px rgba(206,63,35,.12)}
-@keyframes f{from{opacity:0;transform:translateY(10px)}}
-.top{height:170px;position:relative}
-.top svg{width:100%;height:100%;display:block}
-.hot{position:absolute;top:14px;right:14px;background:var(--yel);color:#1a1a1a;font-size:.8rem;padding:5px 12px;border-radius:99px;box-shadow:0 4px 10px rgba(0,0,0,.15)}
-.bd{padding:26px;display:flex;flex-direction:column;flex:1}
-.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
-.row h3{margin:0;font-size:1.9rem;line-height:1}
-.pr{white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 12px;font-size:.85rem;display:flex;align-items:center;gap:6px}
-.pr:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--red)}
-.bd p{color:var(--mut);font-weight:300;line-height:1.55;margin:0 0 20px;flex:1}
-.sl{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
-.sl button{font-family:inherit;font-size:.8rem;padding:5px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.sl button.on{background:var(--grn);border-color:var(--grn);color:#fff}
-.sl button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
-.add{width:100%;padding:14px;border-radius:16px;border:2px solid rgba(206,63,35,.25);background:var(--card);color:var(--red);font-size:1.05rem;font-family:inherit;cursor:pointer;transition:.25s}
-.add:hover{background:var(--red);border-color:var(--red);color:#fff}
-.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.f{background:var(--bg);border:1px solid var(--line);border-radius:28px;padding:26px}
-.f b{font-size:2.6rem;color:var(--red);display:block;line-height:1}
-.f span{color:var(--mut);font-weight:300}
-.cart{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:start}
-.box{background:var(--card);border:1px solid var(--line);border-radius:32px;padding:28px}
-.it{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
-.it small{color:var(--mut);display:block}
-.it button{background:none;border:0;color:var(--red);cursor:pointer;font-size:1.3rem}
-.tot{display:flex;justify-content:space-between;font-size:1.4rem;margin:18px 0}
-.empty{color:var(--mut);font-weight:300;padding:10px 0}
-input{width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-family:inherit;font-size:1rem;margin-bottom:12px}
-.pay{width:100%;background:var(--grn);color:#fff}
-.pay:hover{background:var(--yel);color:#1a1a1a}
-#msg{margin-top:12px;color:var(--grn);font-weight:500}
-footer{background:#1a1a1a;color:#f5f1e9;padding:56px 0 40px}
-footer .w{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
-footer p{color:#aaa;font-weight:300;margin:6px 0}
-@media(max-width:860px){.hg,.cart{grid-template-columns:1fr}.links{display:none}.vis{height:380px}.hero{min-height:auto;padding:48px 0}.mq span{font-size:1.4rem}}
+/* BOLD: poster turnamen, bidang warna rata, raket raksasa */
+:root{--red:#e23a22;--yel:#ffc62b;--grn:#0c5b46;--ink:#1d1210;--pap:#fff}
+body{background:#fff;color:var(--ink);font:18px/1.55 Outfit,system-ui,sans-serif}
+h1,h2,h3,.d{font-family:'Dela Gothic One',Impact,sans-serif;font-weight:400;line-height:1.05;letter-spacing:-.01em}
+h2{font-size:clamp(34px,5vw,66px)}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 28px;border-radius:99px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;transition:background .15s,color .15s}
+.btn:hover{background:var(--yel);color:var(--ink)}
+.hero{position:relative;background:var(--red);height:clamp(620px,100vh,900px);overflow:hidden;color:#fff}
+#art{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.hero .in{position:relative}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:84px}
+.nav a{text-decoration:none;font-weight:500}.nav .d{font-size:clamp(20px,2vw,27px)}
+.links{display:flex;gap:28px;align-items:center;background:var(--ink);padding:12px 26px;border-radius:99px}.links a:hover{text-decoration:underline;text-underline-offset:5px}
+.menu div{background:var(--ink);border-radius:16px}
+.menu summary{font-weight:600;background:var(--ink);padding:0 18px;border-radius:99px}
+.say{margin-top:clamp(28px,8.5vh,90px)}
+.say h1{font-size:clamp(50px,8.4vw,128px);line-height:.98}
+.say p{max-width:21em;margin:22px 0 28px;font-weight:500;font-size:20px;line-height:1.45}
+section{padding-block:clamp(60px,8vw,112px)}
+.lap{background:var(--yel)}
+.hd{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between;align-items:end;margin-bottom:34px}.hd p{max-width:27em}
+.days{display:flex;gap:8px;margin-bottom:20px;padding:4px}
+.days button{flex:none;min-height:48px;padding:0 20px;border-radius:99px;background:#fff;font-weight:600}
+.days [aria-pressed=true]{background:var(--ink);color:#fff}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card{border-radius:28px;overflow:hidden;background:#fff;display:flex;flex-direction:column}
+.pic{height:210px;position:relative}.pic svg{width:100%;height:100%}
+.bd{padding:22px 24px 26px}.bd h3{font-size:27px}.bd p{margin:4px 0 16px}
+.sl{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.sl button{min-height:44px;border-radius:12px;background:#f3eeea;font-weight:500;font-size:16px}
+.sl button:hover:enabled{background:var(--yel)}.sl button:disabled{background:none;color:#8d817d;text-decoration:line-through}
+.sl [aria-pressed=true]{background:var(--red)!important;color:#fff}
+.cartb{background:var(--grn);color:#fff}
+.cartb .in{display:grid;grid-template-columns:1fr 1.1fr;gap:40px 72px;align-items:start}
+.cartb .in>div>p{margin-top:16px;max-width:27em}
+.slip{background:#fff;color:var(--ink);border-radius:28px;padding:clamp(20px,3vw,34px)}
+.slip li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:2px solid #efe8e4}
+.slip li b{display:block;font-weight:600}.slip li button{width:44px;height:44px;font-size:24px;border-radius:50%}.slip li button:hover{background:#f3eeea}
+.slip li span{white-space:nowrap}
+.tot{display:flex;justify-content:space-between;align-items:baseline;font-size:27px;padding:20px 0}
+.slip label{display:block;font-weight:600;margin-bottom:14px;font-size:16px}
+.slip input{display:block;width:100%;height:54px;border:2px solid #d8ccc6;border-radius:14px;padding:0 16px;font-size:18px;margin-top:4px;font-weight:400}
+.slip .btn{width:100%;background:var(--red)}.slip .btn:hover{background:var(--ink);color:#fff}.slip .btn:disabled{background:#e6deda;color:#6f625d}
+.none{padding:22px 0;color:#5f534f}
+.rate{background:#fff}
+.rate ul{display:grid;gap:14px}
+.rate li{display:grid;grid-template-columns:minmax(230px,1fr) 2.4fr;gap:20px;align-items:center}
+.rate li b{font-weight:600;display:block;font-size:22px}
+.rate .d{border-radius:99px;min-height:84px;display:flex;align-items:center;padding:0 34px;font-size:clamp(26px,3.4vw,44px);white-space:nowrap}
+.pro{background:var(--red);color:#fff}
+.pro ul{display:grid;grid-template-columns:1fr 1fr;gap:44px 72px}.pro h3{font-size:clamp(25px,2.7vw,36px);margin-bottom:10px}
+.pro li p{font-weight:500}.pro li a{display:inline-block;margin-top:12px;font-weight:600;text-underline-offset:5px;padding-block:8px}
+footer{background:var(--ink);color:#fff;padding-block:clamp(56px,7vw,96px) 28px}
+footer .big{font-size:clamp(44px,12vw,190px);white-space:nowrap;line-height:1.1;color:var(--yel)}
+footer .g{display:flex;flex-wrap:wrap;gap:24px 72px;justify-content:space-between;align-items:start;margin-top:32px}footer .g p{max-width:24em}footer a:not(.btn){text-underline-offset:4px}
+footer .btn{background:var(--yel);color:var(--ink)}footer .btn:hover{background:#fff}
+.fine{margin-top:56px;font-size:15px;color:#cfc3be;display:flex;flex-wrap:wrap;gap:6px 28px;justify-content:space-between}
+.fab{position:fixed;right:20px;bottom:20px;z-index:20;box-shadow:0 8px 24px #0005}.fab[hidden]{display:none}
+@media(max-width:860px){.cards,.cartb .in,.pro ul{grid-template-columns:1fr}.hero{height:clamp(640px,100svh,780px)}.say{margin-top:12px}.say p{max-width:13em;font-size:18px;margin:16px 0 20px}.rate li{grid-template-columns:1fr;gap:6px}.rate .d{padding:0 20px;font-size:24px;min-height:64px}.sl{grid-template-columns:repeat(4,1fr)}.nav{min-height:72px}}
 </style>
 </head>
 <body>
-<nav><div class="w">
-  <a href="#" class="logo d"><i></i><span id="logo-name">Smashin</span></a>
-  <div class="links"><a href="#lapangan">Lapangan</a><a href="#booking">Booking</a><a href="#kontak">Kontak</a><span class="pill">BUKA 06.00 – 23.00</span></div>
-  <a href="#booking" class="bag" aria-label="Booking">🎾<span id="badge">0</span></a>
-</div></nav>
-
-<header class="hero"><div class="w hg">
-  <div>
-    <div class="tags"><span class="tag">🎾 LAPANGAN PREMIUM</span><span class="tag k">📅 BOOKING ONLINE</span></div>
-    <h1 class="d">Main Padel,<br><span>Main Seru,</span><br>Main Smashin.</h1>
-    <p>Pesan lapangan padel favoritmu dalam hitungan detik. Rumput sintetis kelas turnamen, kaca panoramik, dan sewa raket langsung di tempat.</p>
-    <div class="btns"><a href="#lapangan" class="b w1">Pilih Lapangan →</a><a href="#booking" class="b o">Lihat Booking</a></div>
+<header class="hero" id="top">
+  <svg id="art" aria-hidden="true"></svg>
+  <div class="in">
+    <nav class="nav"><a class="d nm" href="#top" data-c="name">Demo Padel</a>
+      <div class="links"><a href="#lapangan">Lapangan</a><a href="#tarif">Tarif</a><a href="#program">Program</a><a href="#kontak">Kontak</a></div>
+      <details class="menu"><summary>Menu</summary><div><a href="#lapangan">Lapangan</a><a href="#tarif">Tarif</a><a href="#program">Program</a><a href="#kontak">Kontak</a></div></details></nav>
+    <div class="say"><h1>Ayo,<br>smash<br>dulu!</h1><p>Empat lapangan padel di <span data-c="city"></span>, buka 06.00 sampai 23.00 setiap hari.</p><a class="btn" href="#lapangan">Pilih lapangan</a></div>
   </div>
-  <div class="vis">
-    <svg viewBox="0 0 400 480" preserveAspectRatio="xMidYMid slice"><rect width="400" height="480" fill="#1c7755"/><g fill="none" stroke="#fff" stroke-width="4" opacity=".9"><rect x="50" y="40" width="300" height="400"/><line x1="50" y1="240" x2="350" y2="240" stroke-width="6"/><line x1="50" y1="140" x2="350" y2="140"/><line x1="50" y1="340" x2="350" y2="340"/><line x1="200" y1="140" x2="200" y2="340"/></g><circle cx="270" cy="95" r="16" fill="#ffc446"/><path d="M262 88q8 8 16 14" stroke="#ce3f23" stroke-width="3" fill="none"/></svg>
-    <div class="info"><div><b>Booking Instan</b><small>Konfirmasi dalam 1 menit</small></div><div><div class="stars">★★★★★</div><small>Favorit Pemain</small></div></div>
-  </div>
-</div></header>
+</header>
 
-<div class="mq"><div class="d"><span>Main Padel. Main Seru. Main Smashin.</span><span>Main Padel. Main Seru. Main Smashin.</span><span>Main Padel. Main Seru. Main Smashin.</span><span>Main Padel. Main Seru. Main Smashin.</span><span>Main Padel. Main Seru. Main Smashin.</span><span>Main Padel. Main Seru. Main Smashin.</span><span>Main Padel. Main Seru. Main Smashin.</span><span>Main Padel. Main Seru. Main Smashin.</span></div></div>
-
-<section class="s" id="lapangan"><div class="w">
-  <h2 class="d">Pilih Lapangan</h2>
-  <p class="sub">Semua lapangan dilengkapi lampu LED, ruang ganti, dan area santai. Pilih jam mainmu lalu tambahkan ke booking.</p>
-  <div class="tabs" id="tabs"></div>
-  <div class="grid" id="grid"></div>
+<main>
+<section class="lap" id="lapangan"><div class="in">
+  <div class="hd"><h2>Pilih lapangan, tekan jamnya</h2><p>Boleh ambil beberapa jam atau beberapa lapangan sekaligus. Jadwal ini contoh tampilan.</p></div>
+  <div class="days scroll" id="days" role="group" aria-label="Pilih hari"></div>
+  <div class="cards" id="cards"></div>
 </div></section>
 
-<section class="s" style="background:var(--bg)"><div class="w">
-  <div class="feat">
-    <div class="f"><b class="d">6</b><span>Lapangan indoor, outdoor & panoramic</span></div>
-    <div class="f"><b class="d">17 Jam</b><span>Buka setiap hari, sampai malam</span></div>
-    <div class="f"><b class="d">Rp 25rb</b><span>Sewa raket & bola per orang</span></div>
-    <div class="f"><b class="d">4 Pemain</b><span>Patungan jadi lebih murah</span></div>
-  </div>
+<section class="cartb" id="booking"><div class="in">
+  <div><h2>Booking kamu</h2><p>Cek lagi jam dan totalnya. Setelah dikirim, admin membalas di WhatsApp untuk konfirmasi dan pembayaran.</p></div>
+  <form class="slip" id="slip"><ul id="items"></ul><div class="tot d"><span>Total</span><span id="total"></span></div>
+    <label>Nama<input id="nama" autocomplete="name" required></label><button class="btn" id="pay">Kirim ke WhatsApp</button></form>
 </div></section>
 
-<section class="s" id="booking"><div class="w">
-  <h2 class="d">Booking Kamu</h2>
-  <p class="sub">Cek ringkasan, isi data, lalu konfirmasi lewat WhatsApp.</p>
-  <div class="cart">
-    <div class="box"><div id="items"></div><div class="tot d"><span>Total</span><span id="total">Rp 0</span></div></div>
-    <div class="box">
-      <input id="nm" placeholder="Nama lengkap"><input id="wa" placeholder="Nomor WhatsApp" inputmode="tel">
-      <button class="b pay" id="pay">Konfirmasi Booking</button><div id="msg"></div>
-    </div>
-  </div>
-</div></section>
+<section class="rate" id="tarif"><div class="in"><div class="hd"><h2>Tarif per jam</h2><p>Untuk satu lapangan, dipakai sampai empat orang. Sewa raket <span id="rk"></span> per orang.</p></div><ul id="rate"></ul></div></section>
 
-<footer id="kontak"><div class="w">
-  <div><div class="logo d" style="color:var(--yel)" id="foot-name">Smashin</div><p>Klub padel untuk semua level.</p></div>
-  <div><p id="foot-addr">📍 Jl. Contoh No. 12</p><p id="foot-phone">📞 +62 812-0000-0000</p><p>✉️ <span id="foot-mail">halo@smashin.example</span></p></div>
+<section class="pro" id="program"><div class="in"><div class="hd"><h2>Main bareng</h2></div><ul id="pro"></ul></div></section>
+</main>
+
+<footer id="kontak"><div class="in">
+  <div class="big d" data-fit="34" data-c="name"></div>
+  <div class="g"><p><span data-c="address"></span><br><a data-maps>Buka di Google Maps</a></p><p>WhatsApp <span data-c="phone"></span><br>Setiap hari, 06.00–23.00</p><a class="btn" data-wa>Tanya admin</a></div>
+  <div class="fine"><span>© <span data-c="year"></span> <span data-c="name"></span></span><span>Contoh desain oleh Dhaby. Harga, jadwal, dan isi bisa disesuaikan.</span></div>
 </div></footer>
+<a class="btn fab" id="fab" href="#booking" hidden></a>
 
+<script src="assets/padel.js"></script>
 <script>
-const R=n=>'Rp '+n.toLocaleString('id-ID');
-const courts=[
- {id:1,n:'Court Merah',t:'indoor',p:180000,d:'Indoor ber-AC, lantai premium, cocok untuk latihan serius atau sparring malam.',c:'#ce3f23',hot:1},
- {id:2,n:'Court Kuning',t:'indoor',p:180000,d:'Indoor dengan pencahayaan LED turnamen. Nyaman dimainkan sepanjang hari.',c:'#e0a520'},
- {id:3,n:'Court Hijau',t:'outdoor',p:140000,d:'Outdoor dengan atap peneduh dan sirkulasi udara segar. Favorit main sore.',c:'#1c7755'},
- {id:4,n:'Court Langit',t:'outdoor',p:140000,d:'Outdoor terbuka dengan pemandangan luas. Pas untuk fun match bareng teman.',c:'#2a6fa8'},
- {id:5,n:'Court Panorama',t:'panoramic',p:240000,d:'Kaca panoramik 360°, tribun mini, dan pencahayaan sinematik untuk pertandingan.',c:'#7a3fa0',hot:1},
- {id:6,n:'Court Champion',t:'panoramic',p:260000,d:'Standar turnamen dengan area VIP, ideal untuk event dan liga komunitas.',c:'#1a1a1a'}
-];
-const hours=['07.00','09.00','11.00','13.00','15.00','17.00','19.00','21.00'];
-const taken=n=>[...String(n)].reduce((a,b)=>a+ +b,0);
-const lbl={all:'Semua',indoor:'Indoor',outdoor:'Outdoor',panoramic:'Panoramic'};
-let cat='all',cart=[],sel={};
-const svg=c=>`<svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice"><rect width="300" height="170" fill="${c}"/><g fill="none" stroke="#fff" stroke-width="3" opacity=".75"><rect x="40" y="20" width="220" height="130"/><line x1="150" y1="20" x2="150" y2="150" stroke-width="5"/><line x1="40" y1="85" x2="260" y2="85"/><line x1="90" y1="20" x2="90" y2="150"/><line x1="210" y1="20" x2="210" y2="150"/></g></svg>`;
-function tabs(){document.getElementById('tabs').innerHTML=Object.keys(lbl).map(k=>`<button class="tab ${k==cat?'on':''}" data-k="${k}">${lbl[k]}</button>`).join('')}
-function grid(){
- document.getElementById('grid').innerHTML=courts.filter(c=>cat=='all'||c.t==cat).map(c=>`
- <article class="c"><div class="top">${svg(c.c)}${c.hot?'<span class="hot">🔥 Populer</span>':''}</div>
- <div class="bd"><div class="row"><h3 class="d">${c.n}</h3><span class="pr">${R(c.p)}/jam</span></div><p>${c.d}</p>
- <div class="sl">${hours.map((h,i)=>{const off=(taken(c.id*7+i)%4==0);return `<button data-c="${c.id}" data-h="${h}" ${off?'disabled':''} class="${sel[c.id]==h?'on':''}">${h}</button>`}).join('')}</div>
- <button class="add" data-add="${c.id}">+ Tambah ke Booking</button></div></article>`).join('')}
-function cartUI(){
- const b=document.getElementById('badge');b.style.display=cart.length?'grid':'none';b.textContent=cart.length;
- document.getElementById('items').innerHTML=cart.length?cart.map((x,i)=>`<div class="it"><div><b>${x.n}</b><small>Hari ini · ${x.h} · 1 jam</small></div><div>${R(x.p)} <button data-rm="${i}" aria-label="Hapus">×</button></div></div>`).join(''):'<div class="empty">Belum ada lapangan dipilih. Pilih jam di atas, lalu tekan Tambah.</div>';
- document.getElementById('total').textContent=R(cart.reduce((a,x)=>a+x.p,0))}
-document.addEventListener('click',e=>{
- const t=e.target;
- if(t.dataset.k){cat=t.dataset.k;tabs();grid()}
- else if(t.dataset.h&&!t.disabled){sel[t.dataset.c]=t.dataset.h;grid()}
- else if(t.dataset.add){const c=courts.find(x=>x.id==t.dataset.add),h=sel[c.id];
-  if(!h){t.textContent='Pilih jam dulu ↑';setTimeout(()=>t.textContent='+ Tambah ke Booking',1500);return}
-  if(!cart.some(x=>x.id==c.id&&x.h==h))cart.push({id:c.id,n:c.n,p:c.p,h});cartUI();t.textContent='✓ Ditambahkan';setTimeout(()=>t.textContent='+ Tambah ke Booking',1200)}
- else if(t.dataset.rm){cart.splice(t.dataset.rm,1);cartUI()}
-});
-document.getElementById('pay').onclick=()=>{
- const m=document.getElementById('msg'),n=document.getElementById('nm').value.trim(),w=document.getElementById('wa').value.trim();
- if(!cart.length){m.style.color='var(--red)';m.textContent='Tambahkan lapangan dulu.';return}
- if(!n||!w){m.style.color='var(--red)';m.textContent='Isi nama dan nomor WhatsApp.';return}
- const c=(window.__client&&window.__client.digits)||'';
- const cname=(window.__client&&window.__client.name)||'';
- const detail=cart.map(x=>x.n+' · '+x.h+' · '+R(x.p)).join('\n');
- const msg='Halo '+cname+', saya mau booking lapangan padel:\n'+detail+'\nTotal: '+R(cart.reduce((a,x)=>a+x.p,0))+'\nNama: '+n+'\nWA: '+w;
- if(c) window.open('https://wa.me/'+c+'?text='+encodeURIComponent(msg),'_blank');
- m.style.color='var(--grn)';m.textContent='Booking terkirim! Kami hubungi kamu via WhatsApp untuk konfirmasi.'};
-tabs();grid();cartUI();
+{
+const {$,days,hours,jam,rp}=P;
+/* poster hero: digambar ulang mengikuti ukuran layar */
+const art=()=>{const el=$('#art'),w=el.clientWidth,h=el.clientHeight,m=w<760,k=(m?h*.74:h*1.12)/720,x=m?w*.42:w*.5,y=m?h*.36:h*-.02;
+  const br=m?w*.13:h*.115,bx=m?w*.8:w*.915,by=m?h*.2:h*.25;
+  el.setAttribute('viewBox',`0 0 ${w} ${h}`);
+  el.innerHTML=`<rect width="${w}" height="${h}" fill="#e23a22"/>
+  <path d="M${w*(m?.95:.6)} 0H${w}V${h}H${w*(m?.27:.38)}Z" fill="#ffc62b"/>
+  <path d="M${w*(m?.27:.38)} ${h}L${w*(m?.494:.452)} ${h*.67}L${w} ${h*(m?.8:.74)}V${h}Z" fill="#0c5b46"/>
+  <path d="M${w*(m?.494:.452)} ${h*.67}L${w} ${h*(m?.8:.74)}M${w*.74} ${h*(m?.755:.713)}L${w*.68} ${h}" stroke="#fff" stroke-width="${h*.011}"/>
+  <g transform="translate(${x} ${y}) rotate(24 ${200*k} ${360*k}) scale(${k})"><g transform="translate(26 22)" fill="#1d1210" opacity=".22"><path d="M200 14C92 14 26 96 26 204c0 92 52 160 112 214 22 20 30 40 32 70v220h60V488c2-30 10-50 32-70 60-54 112-122 112-214C374 96 308 14 200 14Z"/></g>${P.racket({face:'#fff',shade:'#e9ddd4',hole:'#1d1210',grip:'#1d1210',wrap:'#5c4a45',edge:'#1d1210',stripe:'#e23a22'})}</g>
+  ${[0,1,2].map(i=>`<path d="M${bx+br*(.75+i*.12)} ${by-br*(1.05-i*.52)}l${br*1.7} ${-br*1.25}" stroke="#1d1210" stroke-width="${br*.1}" stroke-linecap="round"/>`).join('')}
+  ${P.ball(bx,by,br,'#d9ec33','#afc314','#fff')}`};
+art();new ResizeObserver(art).observe($('#art'));
 
-// ===== DINAMIS VIA URL PARAM (?name=&phone=&address=&city=) =====
-(function(){
-  var q = new URLSearchParams(location.search);
-  var name = q.get('name') || 'Smashin';
-  var address = q.get('address') || 'Jl. Contoh No. 12';
-  var city = q.get('city') || 'Bandung';
-  var phone = q.get('phone') || '081200000000';
-  var digits = (phone || '').replace(/\D/g, '');
-  if (digits.charAt(0) === '0') digits = '62' + digits.slice(1);
+$('#rk').textContent=rp(KLUB.raket);
+$('#rate').innerHTML=[['pagi','Pagi–sore','Senin–Jumat, 06.00–16.00','#ffc62b','#1d1210'],['malam','Malam','Senin–Jumat, 16.00–23.00','#0c5b46','#fff'],['weekend','Akhir pekan','Sabtu–Minggu, seharian','#e23a22','#fff']].map(([k,n,d,b,c])=>`<li><div><b>${n}</b>${d}</div><div><div class="d" style="background:${b};color:${c};width:${KLUB.harga[k]/KLUB.harga.weekend*100}%">${P.rb(KLUB.harga[k])}</div></div></li>`).join('');
+$('#pro').innerHTML=KLUB.program.map(p=>`<li><h3>${p.n}</h3><p>${p.d} ${p.dur}, ${p.isi.toLowerCase()}.</p><a data-wa="Halo, saya mau ikut ${p.n}.">Daftar, ${rp(p.p)} ${p.u}</a></li>`).join('');
+P.fill();
 
-  document.title = name + ' | Booking Lapangan Padel';
-  var ln = document.getElementById('logo-name');
-  if (ln) ln.textContent = name;
-  var fn = document.getElementById('foot-name');
-  if (fn) fn.textContent = name;
-  var fa = document.getElementById('foot-addr');
-  if (fa) fa.textContent = '📍 ' + address;
-  var fp = document.getElementById('foot-phone');
-  if (fp) fp.textContent = '📞 ' + phone;
-  window.__client = {name: name, digits: digits, city: city};
-})();
+/* kartu lapangan: tiap lapangan punya warna dan sudut pandang sendiri */
+const look=[['#e23a22','#b92612',[9,-12,8]],['#0c5b46','#07412f',[-9,-12,8]],['#1c6fb8','#12508a',[12,-9,6]],['#ef7d1a','#c75f07',[-12,-9,6]]];
+$('#cards').innerHTML=KLUB.lapangan.map((c,i)=>`<article class="card"><div class="pic" id="p${i}"></div><div class="bd"><h3>${c.n}</h3><p>${c.t}. ${c.d}</p><div class="sl" id="s${i}"></div></div></article>`).join('');
+look.forEach(([a,b,eye],i)=>P.scene('#p'+i,(w,h)=>({eye,at:[0,0,.4],f:Math.min(w*.86,h*2.1),c:{floor:a,apron:b,frame:'#1d1210',net:'#fff',glassO:.2,shadow:'#1d1210'},ax:70,ay:90,before:`<rect width="${w}" height="${h}" fill="${b}"/>`,players:[{at:[-2,-5],pose:'drive',dir:0,c:{short:'#1d1210',racket:'#ffc62b'}},{at:[2,4],pose:'smash',dir:180,c:{shirt:'#ffc62b',short:'#fff',skin:'#8f5634',racket:'#1d1210'}}],ball:[1.2,2,2.7],ballMin:4})));
+
+let day=0,cart=[];
+const draw=()=>{
+  $('#days').innerHTML=days.map((d,i)=>`<button type="button" data-d="${i}" aria-pressed="${i===day}">${d.hari}, ${d.tgl}</button>`).join('');
+  KLUB.lapangan.forEach((c,i)=>$('#s'+i).innerHTML=hours.map(h=>`<button type="button" data-k="${day}-${i}-${h}" aria-label="${c.n} jam ${jam(h)}" aria-pressed="${cart.includes(day+'-'+i+'-'+h)}" ${P.taken(days[day],i,h)?'disabled':''}>${jam(h)}</button>`).join(''));
+  const it=cart.map(k=>{const [d,c,h]=k.split('-').map(Number);return{k,n:KLUB.lapangan[c].n,s:`${days[d].full}, ${jam(h)}–${jam(h+1)}`,p:P.price(days[d].d,h)}}),sum=it.reduce((a,x)=>a+x.p,0);
+  $('#items').innerHTML=it.map(x=>`<li><div><b>${x.n}</b>${x.s}</div><span>${rp(x.p)} <button type="button" data-x="${x.k}" aria-label="Hapus ${x.n}, ${x.s}">×</button></span></li>`).join('')||'<li class="none">Belum ada jam yang dipilih. Tekan jam di kartu lapangan.</li>';
+  $('#total').textContent=rp(sum);$('#pay').disabled=!cart.length;$('#fab').hidden=!cart.length;$('#fab').textContent=`Lihat booking (${cart.length} jam)`;
+  return{it,sum};
+};
+$('#days').onclick=e=>{const b=e.target.closest('[data-d]');if(b){const x=$('#days').scrollLeft;day=+b.dataset.d;draw();$('#days').scrollLeft=x}};
+const tog=k=>{cart=cart.includes(k)?cart.filter(x=>x!==k):[...cart,k];draw()};
+$('#cards').onclick=e=>{const b=e.target.closest('[data-k]');if(b)tog(b.dataset.k)};
+$('#items').onclick=e=>{const b=e.target.closest('[data-x]');if(b)tog(b.dataset.x)};
+$('#slip').onsubmit=e=>{e.preventDefault();const{it,sum}=draw();if(it.length)P.send(`Halo ${P.C.name}, saya mau booking padel.\n${it.map(x=>`${x.n}: ${x.s} (${rp(x.p)})`).join('\n')}\nTotal: ${rp(sum)}\nNama: ${$('#nama').value.trim()}`)};
+new IntersectionObserver(e=>$('#fab').style.visibility=e[0].isIntersecting?'hidden':'').observe($('#booking'));
+draw();
+}
 </script>
 </body>
 </html>

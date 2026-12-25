@@ -3,85 +3,66 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Demo Website Padel</title>
+<title>Pilihan desain website padel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',system-ui,sans-serif}
-body{background:#0c1210;color:#eef2ef}
-.topbar{position:sticky;top:0;z-index:50;background:#10141a;border-bottom:1px solid #223028;padding:10px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.brand{font-weight:800;font-size:1rem;white-space:nowrap}
-.brand small{font-weight:400;color:#8b988f;margin-left:8px}
-.design-nav{display:flex;gap:8px;overflow-x:auto;flex:1;padding-bottom:2px}
-.dnav-btn{background:#1a2230;color:#cfd6dd;border:1px solid #2c3a33;padding:9px 18px;border-radius:999px;font-weight:700;font-size:.85rem;cursor:pointer;white-space:nowrap;font-family:inherit}
-.dnav-btn.active{background:#25D366;color:#06281a;border-color:#25D366}
-.demo-bar{background:#e8a33d;color:#10121a;text-align:center;font-size:.8rem;font-weight:700;padding:8px 12px}
-#stage{width:100%;height:calc(100dvh - 112px);border:0;display:block;background:#F6F8FB}
-@media(max-width:640px){
-.topbar{padding:8px 10px;gap:8px}
-.brand{font-size:.85rem}
-.brand small{display:none}
-.dnav-btn{padding:7px 13px;font-size:.78rem}
-.demo-bar{font-size:.68rem;padding:6px 8px}
-#stage{height:calc(100dvh - 96px)}
-}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{height:100%}
+body{display:flex;flex-direction:column;background:#e6e8ec;color:#16181d;font:15px/1.4 Figtree,system-ui,sans-serif}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:3px solid #1f5cf0;outline-offset:2px}
+.bar{background:#fff;display:flex;align-items:center;gap:12px 24px;padding:10px 18px;border-bottom:1px solid #d3d6dd}
+.who{flex:0 1 250px}.who b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.who span{color:#555b67;font-size:14px}
+#nav{display:flex;gap:6px;overflow-x:auto;flex:1;justify-content:center;scrollbar-width:none}
+#nav button{flex:none;display:flex;align-items:center;gap:9px;min-height:46px;padding:0 15px 0 9px;border:0;border-radius:10px;background:none;font-weight:600;cursor:pointer}
+#nav button:hover{background:#f0f1f4}#nav [aria-pressed=true]{background:#16181d!important;color:#fff}
+#nav i{width:30px;height:30px;border-radius:7px;box-shadow:inset 0 0 0 1px #0000001f}
+.act{display:flex;gap:6px;flex:none}.act button,.act a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:10px;border:1px solid #c3c7d0;background:#fff;font-weight:600;text-decoration:none;cursor:pointer}.act button:hover,.act a:hover{background:#f0f1f4}
+.box{flex:1;display:flex;justify-content:center;min-height:0}
+iframe{border:0;width:100%;height:100%;background:#fff}
+.hp{padding:20px}.hp iframe{width:390px;max-height:844px;border-radius:28px;box-shadow:0 0 0 9px #16181d,0 20px 50px #0004;margin:auto}
+@media(max-width:1080px){.bar{flex-wrap:wrap}#nav{order:3;flex:1 0 100%;justify-content:flex-start}.who{flex:1}}
+@media(max-width:700px){.bar{padding:8px 12px}#dev{display:none!important}.who span{display:none}#nav button{padding-right:12px}}
 </style>
 </head>
 <body>
-<div class="topbar">
-  <div class="brand">🏓 <span id="client-name">Demo Padel</span><small>— pilih desain:</small></div>
-  <div class="design-nav" id="design-nav"></div>
+<div class="bar">
+  <div class="who"><b id="client"></b><span>Contoh desain oleh Dhaby</span></div>
+  <div id="nav" role="group" aria-label="Pilih desain"></div>
+  <div class="act"><button id="dev" type="button" aria-pressed="false">Tampilan HP</button><a id="full" target="_blank" rel="noopener">Buka penuh</a></div>
 </div>
-<div class="demo-bar" id="demo-bar">CONTOH DESAIN</div>
-<iframe id="stage" title="Preview desain website padel"></iframe>
+<div class="box" id="box"><iframe id="stage" title="Pratinjau desain website padel"></iframe></div>
 <script>
-// ===== DAFTAR DESAIN — tambah entry baru tiap nemu desain bagus =====
-// 1. Simpan file desain sebagai design3.html, design4.html, dst (di folder ini)
-// 2. Tambah 1 baris di bawah. Selesai — tombol nav muncul otomatis.
-var DESIGNS = [
-  {id: 'design1', file: 'design1.html', label: 'Design 1 — Editorial'},
-  {id: 'design2', file: 'design2.html', label: 'Design 2 — Sporty'},
-  {id: 'design3', file: 'design3.html', label: 'Design 3 — Bold'},
-  {id: 'design4', file: 'design4.html', label: 'Design 4 — Classic'},
-  {id: 'design5', file: 'design5.html', label: 'Design 5 — Neon'}
+// ===== DAFTAR DESAIN =====
+// Tambah desain: simpan sebagai designN.html, lalu tambah 1 baris di sini. w = tiga warna contoh.
+const DESIGNS = [
+  { id: 'design1', label: 'Editorial', w: ['#e9756f', '#17233f', '#e6f53a'] },
+  { id: 'design2', label: 'Sporty',    w: ['#1f5cf0', '#e2f53b', '#0b2377'] },
+  { id: 'design3', label: 'Bold',      w: ['#e23a22', '#ffc62b', '#0c5b46'] },
+  { id: 'design4', label: 'Classic',   w: ['#6d1730', '#bfe0ee', '#5c9474'] },
+  { id: 'design5', label: 'Neon',      w: ['#062634', '#ff4f87', '#6ff0e4'] }
 ];
-(function(){
-  var params = new URLSearchParams(location.search);
-  var current = params.get('design') || DESIGNS[0].id;
-  if (!DESIGNS.some(function(d){ return d.id === current; })) current = DESIGNS[0].id;
+{
+  const $ = id => document.getElementById(id), params = new URLSearchParams(location.search);
+  const name = params.get('name') || 'Demo Padel', first = params.get('design');
   params.delete('design');
-  var qs = params.toString();
-  var name = params.get('name') || 'Demo Padel';
-
-  document.title = 'Demo Website — ' + name;
-  document.getElementById('client-name').textContent = name;
-  document.getElementById('demo-bar').textContent =
-    'CONTOH DESAIN — dibuatkan khusus untuk ' + name + ' oleh Dhaby — klik tombol di atas untuk ganti desain, data client tetap sama';
-
-  var nav = document.getElementById('design-nav');
-  var stage = document.getElementById('stage');
-  function paintActive(){
-    Array.prototype.forEach.call(nav.children, function(b){
-      b.classList.toggle('active', b.dataset.id === current);
-    });
-  }
-  function loadDesign(id){
-    current = id;
-    var p2 = new URLSearchParams(location.search);
-    p2.set('design', id);
-    history.replaceState(null, '', location.pathname + '?' + p2.toString());
-    var f = DESIGNS.filter(function(d){ return d.id === id; })[0].file;
-    stage.src = f + (qs ? '?' + qs : '');
-    paintActive();
-  }
-  DESIGNS.forEach(function(d){
-    var b = document.createElement('button');
-    b.className = 'dnav-btn';
-    b.dataset.id = d.id;
-    b.textContent = d.label;
-    b.onclick = function(){ loadDesign(d.id); };
-    nav.appendChild(b);
-  });
-  loadDesign(current);
-})();
+  const qs = params.toString();
+  document.title = 'Pilihan desain untuk ' + name;
+  $('client').textContent = name;
+  $('nav').innerHTML = DESIGNS.map(d => `<button type="button" data-id="${d.id}"><i style="background:linear-gradient(135deg,${d.w[0]} 50%,${d.w[1]} 50% 76%,${d.w[2]} 76%)"></i>${d.label}</button>`).join('');
+  const show = id => {
+    const url = id + '.html' + (qs ? '?' + qs : ''), p = new URLSearchParams(qs);
+    p.set('design', id);
+    try { history.replaceState(null, '', '?' + p); } catch (e) {}
+    $('stage').contentWindow.location.replace(url);
+    $('full').href = url;
+    [...$('nav').children].forEach(b => { const on = b.dataset.id === id; b.setAttribute('aria-pressed', on); if (on) $('nav').scrollLeft = b.offsetLeft - 60; });
+  };
+  $('nav').onclick = e => { const b = e.target.closest('button'); if (b) show(b.dataset.id); };
+  $('dev').onclick = () => { const on = $('box').classList.toggle('hp'); $('dev').setAttribute('aria-pressed', on); $('dev').textContent = on ? 'Tampilan desktop' : 'Tampilan HP'; };
+  show(DESIGNS.some(d => d.id === first) ? first : DESIGNS[0].id);
+}
 </script>
 </body>
 </html>
